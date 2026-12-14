@@ -6,6 +6,13 @@
 
 ---
 
+## Screenshots ##
+<img width="677" height="425" alt="Screenshot at Dec 15 05-25-02" src="https://github.com/user-attachments/assets/5d528d06-f2ca-4a6f-b875-195abd989ee2" />
+<img width="675" height="426" alt="Screenshot at Dec 15 05-25-21" src="https://github.com/user-attachments/assets/6b52cb40-920f-4623-bf80-8bc77b2d355b" />
+<img width="671" height="423" alt="Screenshot at Dec 15 05-25-40" src="https://github.com/user-attachments/assets/bdfc5303-2763-4029-957b-2550148d6273" />
+<img width="675" height="423" alt="Screenshot at Dec 15 05-26-00" src="https://github.com/user-attachments/assets/5a913f5e-4775-4b9b-a214-b4cc2538cb80" />
+<img width="750" height="438" alt="Screenshot at Dec 15 05-26-46" src="https://github.com/user-attachments/assets/9d819469-d350-4e83-8796-ae174f5b2b62" />
+
 ## Download Installer (GitHub Releases)
 
 Visit the **[Releases](../../releases/latest)** page and download the installer for your operating system:
