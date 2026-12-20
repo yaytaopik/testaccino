@@ -2,16 +2,9 @@
 
 **Testaccino** is a modern cross-platform QA test automation desktop IDE powered by **Playwright** and **Electron**. Visually record web interactions, run real-time **Exploratory Testing**, build reusable & data-driven test suites, test REST/GraphQL APIs with variable chaining, and export executive reports (`.xlsx`, `.html`, `.pdf`, BDD Gherkin, Playwright `.spec.ts`, and CI/CD pipelines).
 
-> **Latest Release:** `v1.2.0` • **Created by:** Yayang Taopik • **Published by:** Appyeay
+> **Latest Release:** `v1.3.0` • **Created by:** Yayang Taopik • **Published by:** Appyeay
 
 ---
-
-## Screenshots ##
-<img width="677" height="425" alt="Screenshot at Dec 15 05-25-02" src="https://github.com/user-attachments/assets/5d528d06-f2ca-4a6f-b875-195abd989ee2" />
-<img width="675" height="426" alt="Screenshot at Dec 15 05-25-21" src="https://github.com/user-attachments/assets/6b52cb40-920f-4623-bf80-8bc77b2d355b" />
-<img width="671" height="423" alt="Screenshot at Dec 15 05-25-40" src="https://github.com/user-attachments/assets/bdfc5303-2763-4029-957b-2550148d6273" />
-<img width="675" height="423" alt="Screenshot at Dec 15 05-26-00" src="https://github.com/user-attachments/assets/5a913f5e-4775-4b9b-a214-b4cc2538cb80" />
-<img width="750" height="438" alt="Screenshot at Dec 15 05-26-46" src="https://github.com/user-attachments/assets/9d819469-d350-4e83-8796-ae174f5b2b62" />
 
 ## Download Installer (GitHub Releases)
 
@@ -19,15 +12,39 @@ Visit the **[Releases](../../releases/latest)** page and download the installer 
 
 | Platform | Architecture | Installer File | Notes |
 | :--- | :--- | :--- | :--- |
-| **macOS** | Apple Silicon (M1/M2/M3/M4) | `Testaccino-1.2.0-arm64.dmg` / `.zip` | Recommended for modern Macs |
-| **macOS** | Intel | `Testaccino-1.2.0-x64.dmg` / `.zip` | For Intel-based Macs |
-| **macOS** | Universal | `Testaccino-1.2.0-universal.dmg` / `.zip` | Works on both Apple Silicon & Intel |
-| **Windows** | 64-bit (`x64`) | `Testaccino Setup 1.2.0.exe` / `Testaccino 1.2.0.exe` (Portable) | Windows 10 / 11 |
-| **Linux** | 64-bit (`x64`) | `Testaccino-1.2.0.AppImage` / `testaccino_1.2.0_amd64.deb` | Ubuntu, Debian, Fedora, Arch, etc. |
+| **macOS** | Apple Silicon (M1/M2/M3/M4) | `Testaccino-1.3.0-arm64.dmg` / `.zip` | Recommended for modern Macs |
+| **macOS** | Intel | `Testaccino-1.3.0-x64.dmg` / `.zip` | For Intel-based Macs |
+| **macOS** | Universal | `Testaccino-1.3.0-universal.dmg` / `.zip` | Works on both Apple Silicon & Intel |
+| **Windows** | 64-bit (`x64`) | `Testaccino Setup 1.3.0.exe` / `Testaccino 1.3.0.exe` (Portable) | Windows 10 / 11 |
+| **Linux** | 64-bit (`x64`) | `Testaccino-1.3.0.AppImage` / `testaccino_1.3.0_amd64.deb` | Ubuntu, Debian, Fedora, Arch, etc. |
 
 ---
 
-## Key Features (`v1.2.0`)
+## What's New, Improved & Fixed in `v1.3.0`
+
+### ✨ New Features
+- **Auth Session Persistence (`storageState`):** Save authenticated browser sessions (cookies + `localStorage`) per project/environment and reuse them automatically across single playback and batch suite runs without repeated logins.
+- **Suite-Level Dataset Execution:** Attach a project dataset and row (`Row #N` or `All Rows` loop) directly in Batch Runner & Saved Test Suites so `${variable}` placeholders resolve consistently across every test case in a folder or suite.
+- **Recursive Nested Subfolders & 16-Icon Folder Picker:** Organize collections across unlimited subfolder levels with hover tooltip counts (subfolders + test cases) and custom folder icons persisted in SQLite & `.testaccino`.
+- **Multi-Select & Bulk Operations:** Select All, individual checkboxes, and `Shift+Click` range selection in both **Reproduce Steps** (bulk Pass/Fail/Blocked/Reset/Delete) and **Collections** (recursive folder selection + bulk Move/Duplicate/Delete).
+- **Human-Readable Reproduce Steps (10 Languages) & QA Matrix Export:** Switch between **Readable (QA)** and **Technical (DOM)** step views; localized human-readable steps are included across Excel (`.xlsx`), CSV, TestRail CSV/XML, Copy TSV, Markdown, QA Matrix, and HTML/PDF reports.
+- **Failed Step Diagnostic Card + 1-Click Jump:** Shows the exact failing step `#N`, summary, error details, failure screenshot preview, and a **`Go to Step #N`** button that scrolls, highlights, and opens the step in the Inspector.
+- **File Upload (`<input type="file">`) & `maximize_window` Step:** Records uploaded files into project `_uploads/` and replays via Playwright `locator.setInputFiles(...)`; records & replays browser window maximization (auto-record, Floating HUD `⤢` button, CDP `Browser.setWindowBounds`, manual step, and codegen).
+- **6-Step Interactive First-Time App Tour:** Guided walkthrough with miniature UI previews (auto-opens on first run and re-openable anytime from **Settings**).
+
+### 🚀 Improvements
+- **Pro-IDE Density & UI De-Slop Refactor:** Removed decorative amber/yellow containers and oversized elements, tightened spacing/padding for higher information density, deduplicated repeated toolbar buttons, and bundled the local offline **Quicksand** variable font.
+- **100% 10-Language i18n Parity & RTL Support:** Translated all `611/611` static UI phrases across all 10 languages (`en`, `id`, `ms`, `th`, `de`, `fr`, `zh`, `ja`, `ko`, `ar`) and standardized `dir="rtl"` + `max-h-[85vh]` modal scrolling.
+
+### 🐛 Bug Fixes
+- **SQLite Persistence Completeness:** Added idempotent schema columns (`meta_json`, `raw_json`, `description`, `version`, `folder_icons_json`) so scripts, folder paths, API responses, screenshots, and element metadata survive restarts.
+- **Concurrent Batch Runner & API Runner Fixes:** Resolved concurrent playback browser/pause deadlock, added `${VAR}` + regex-safe variable substitution in API runner, and fixed API tab rendering (`Request & Body`, `Assertions`, `Response`) + automatic Web/API tab switching.
+- **UI & Layout Overlap Fixes:** Added missing CSS layout utilities, fixed modal `<select>` and search-icon padding collisions, fixed scenario card icon overlap, and fixed Top Bar title clipping.
+- **Security & Stability:** Bound local WebSocket server to `127.0.0.1` with Origin check, escaped HTML/PDF report interpolation against XSS, guarded Playwright export against path traversal, cleaned up macOS window re-activation listeners, and added fallback handling for legacy `C:\fakepath\` uploads.
+
+---
+
+## Key Features (`v1.3.0`)
 
 - **Visual Web Recorder & Post-Recording Save:** Capture clicks, text inputs, dropdowns, toggles, and URL navigations directly in Chrome with 4-tier fallback selectors (`Primary TestID/ID → ARIA → CSS → XPath`). Includes a **⏹ Stop** button on the Chrome Floating Toolbar and an automatic **Save Recorded Steps** dialog to save into a **New Test Case** or an **Existing Test Case** (*Append* / *Replace*).
 - **Exploratory Testing Mode:** Evaluate each step in real time (**Pass / Fail / Blocked**), compare **Expected vs Actual Results**, log bug notes, and attach **Evidence Screenshots** directly from the Chrome Floating Bar or Desktop IDE.
@@ -63,13 +80,13 @@ Visit the **[Releases](../../releases/latest)** page and download the installer 
 ### 2. Windows (Windows 10 / 11 — 64-bit)
 
 #### Option A — Installer (`.exe` Setup)
-1. Download `Testaccino Setup 1.2.0.exe` from the Releases page.
+1. Download `Testaccino Setup 1.3.0.exe` from the Releases page.
 2. Double-click the installer to launch setup.
 3. **Windows SmartScreen Note:** If Windows displays *"Windows protected your PC"*, click **More info** → **Run anyway**.
 4. Follow the installation wizard (custom install directory and Desktop/Start Menu shortcuts supported).
 
 #### Option B — Portable (`.exe`)
-1. Download `Testaccino 1.2.0.exe` (Portable).
+1. Download `Testaccino 1.3.0.exe` (Portable).
 2. Place it in any folder and double-click to run immediately without installation.
 
 ---
@@ -78,14 +95,14 @@ Visit the **[Releases](../../releases/latest)** page and download the installer 
 
 #### Option A — AppImage (All Distributions)
 ```bash
-chmod +x Testaccino-1.2.0.AppImage
-./Testaccino-1.2.0.AppImage
+chmod +x Testaccino-1.3.0.AppImage
+./Testaccino-1.3.0.AppImage
 ```
 *(On Ubuntu 22.04/24.04, if AppImage does not launch, install `libfuse2`: `sudo apt install libfuse2`.)*
 
 #### Option B — Debian / Ubuntu Package (`.deb`)
 ```bash
-sudo dpkg -i testaccino_1.2.0_amd64.deb
+sudo dpkg -i testaccino_1.3.0_amd64.deb
 sudo apt-get install -f
 ```
 Then open **Testaccino** from your Application Menu.
